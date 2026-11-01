@@ -56,7 +56,7 @@ local-web-extract --max-chars 100000 --timeout 90 --json "https://example.com"
 
 ## Configuration
 
-The helper reads `~/.config/local-web-extract/config.env`, then allows process environment variables to override it:
+The helper reads `~/.config/local-web-extract/config.env`, then uses non-empty process environment variables to override it:
 
 ```text
 FIRECRAWL_API_URL=http://127.0.0.1:8081
