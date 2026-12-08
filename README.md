@@ -1,75 +1,61 @@
-# skills
+# Agent skills
 
-A public collection repo for reusable Hermes and skills-compatible agent skills.
-
-## Included skills
-
-- **`hermes-deep-research`** — Hermes-native deep research skill for multi-source synthesis, verification, parallel subresearch, and decision-grade reporting.
-- **`dspy-hermes-runtime-auth`** — reuse Hermes Agent's active runtime provider, base URL, and credentials inside DSPy without copying API keys.
-- **`dspy-rlm-hermes-runtime-auth`** — companion skill for deciding when `dspy.RLM` is the right abstraction and wiring it to Hermes runtime auth cleanly.
-- **`tasker`** — automating Android tasks, profiles, scenes, and actions using Tasker configurations, JavaScriptlets, intents, and shell commands.
-- **`teach`** — evidence-backed tutoring runtime for stateful lessons, practice, feedback, transfer, and spaced review.
-- **`agy-cli`** — use Antigravity CLI (`agy`) for agent sessions, non-interactive prompts, model discovery, and plugin management.
-- **`local-web-extract`** — extract complete URL content through self-hosted Firecrawl with deterministic Crawl4AI fallback.
-- **`socratic-argument-tutor`** — examine, defend, or stress-test a concrete argument through neutral, evidence-aware guided dialogue.
-- **`high-efficiency-learning-design`** — design, audit, or troubleshoot high-efficiency mastery-based learning, prerequisite sequencing, practice, and retention in hierarchical domains.
-- **`ambitious-problem-solving`** — elevate tasks, prompts, plans, and workflows across altitude (outcomes and autonomous loops), depth (raw substrates, expert tools, and outside judges), and range (cross-disciplinary methods without role-play).
+Reusable skills for copywriting, research, tutoring, and automation. Each entry links to its `SKILL.md`, where you can find the workflow and any requirements specific to that skill.
 
 ## Install
 
-Use this collection repo with any skills-compatible agent:
+Install a single skill in your current project.
 
 ```bash
-npx skills add https://github.com/alexferrari88/skills --skill <skill-name>
+npx skills add https://github.com/alexferrari88/skills --skill copy-critique
 ```
 
-Examples:
+Install the full copywriting set.
 
 ```bash
-npx skills add https://github.com/alexferrari88/skills --skill hermes-deep-research
-npx skills add https://github.com/alexferrari88/skills --skill dspy-hermes-runtime-auth
-npx skills add https://github.com/alexferrari88/skills --skill dspy-rlm-hermes-runtime-auth
-npx skills add https://github.com/alexferrari88/skills --skill tasker
-npx skills add https://github.com/alexferrari88/skills --skill teach
-npx skills add https://github.com/alexferrari88/skills --skill agy-cli
-npx skills add https://github.com/alexferrari88/skills --skill local-web-extract
-npx skills add https://github.com/alexferrari88/skills --skill socratic-argument-tutor
-npx skills add https://github.com/alexferrari88/skills --skill high-efficiency-learning-design
-npx skills add https://github.com/alexferrari88/skills --skill ambitious-problem-solving
+npx skills add https://github.com/alexferrari88/skills \
+  --skill copywriting-brief campaign-angles direct-response-copy copy-critique copy-test
 ```
 
-## Skill summaries
+Add `--global` to install for your user account across projects. Use `--agent codex` to target Codex or `--agent hermes-agent --copy` to install regular files for Hermes Agent. See the [supported agents and install paths](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
-### `hermes-deep-research`
-Best for evidence-led deep research where important claims need full-source reading, cross-checking, and structured output.
+## Skill catalog
 
-### `dspy-hermes-runtime-auth`
-Best for portable DSPy code that should follow Hermes runtime changes across providers, models, and custom endpoints without duplicating secrets.
+### Copywriting
 
-### `dspy-rlm-hermes-runtime-auth`
-Best for long-context tasks where the model should recursively inspect and compute over a large context object instead of forcing one giant prompt through a single context window.
+| Skill | Use it to |
+| --- | --- |
+| [`copywriting-brief`](copywriting-brief/SKILL.md) | Turn product facts, customer research, and offer terms into a brief with a defined audience, a supported promise, and a next action. |
+| [`campaign-angles`](campaign-angles/SKILL.md) | Develop distinct ad concepts, hooks, and headline directions that the campaign can substantiate. |
+| [`direct-response-copy`](direct-response-copy/SKILL.md) | Write sales emails, ads, landing pages, product listings, sales letters, and promotional scripts. |
+| [`copy-critique`](copy-critique/SKILL.md) | Find where a draft loses a prospective buyer and prioritize revisions to its argument, proof, and call to action. |
+| [`copy-test`](copy-test/SKILL.md) | Design split tests for copy, offers, and lead qualification, or interpret results against the business outcome. |
 
-### `tasker`
-Best for creating, modifying, or debugging Android automation profiles, tasks, scenes, custom JavaScriptlets, shell commands, and intents in Tasker.
+### Research and problem solving
 
-### `teach`
-Best for adaptive tutoring sessions where the learner should attempt, receive feedback, retry, transfer, and leave durable learning records instead of just reading an explanation.
+| Skill | Use it to |
+| --- | --- |
+| [`hermes-deep-research`](hermes-deep-research/SKILL.md) | Run multi-source research in Hermes, verify consequential claims, and synthesize the findings into a report. |
+| [`local-web-extract`](local-web-extract/SKILL.md) | Extract full web content with self-hosted Firecrawl and a Crawl4AI fallback. |
+| [`ambitious-problem-solving`](ambitious-problem-solving/SKILL.md) | Improve a plan or workflow by clarifying the outcome, testing assumptions against primary evidence, and borrowing methods from other fields. |
 
-### `agy-cli`
-Best for running and managing Antigravity CLI (`agy`) sessions, models, plugins, and non-interactive prompts from an agent workflow.
+### Teaching and learning
 
-### `local-web-extract`
-Best for complete URL extraction when ordinary agent fetching fails or is incomplete, using self-hosted Firecrawl first and Crawl4AI as a visible fallback.
+| Skill | Use it to |
+| --- | --- |
+| [`teach`](teach/SKILL.md) | Run adaptive tutoring sessions with practice, feedback, transfer, spaced review, and persistent learning records. |
+| [`socratic-argument-tutor`](socratic-argument-tutor/SKILL.md) | Help a learner examine, defend, or stress-test a concrete argument through guided dialogue. |
+| [`high-efficiency-learning-design`](high-efficiency-learning-design/SKILL.md) | Design or audit mastery-based curricula, prerequisite sequences, practice, and retention. |
 
-### `socratic-argument-tutor`
-Best for learning argument analysis by mapping a concrete claim, its grounds, and its warrant, then testing one disputed reasoning step at a time.
+### Agent tooling and automation
 
-### `high-efficiency-learning-design`
-Best for designing, auditing, or troubleshooting mastery-based learning sequences, practice dose, retrieval spacing, interleaving, and diagnostic remediation in hierarchical technical domains.
-
-### `ambitious-problem-solving`
-Best for upgrading under-scoped prompts, plans, analyses, and workflows across altitude (decisions and continuous shadow loops over one-off artifacts), depth (raw data, executable expert instruments, and external validation oracles), and range (noun-to-verb functional reframing and cross-disciplinary methods without theatrical role-play).
+| Skill | Use it to |
+| --- | --- |
+| [`agy-cli`](agy-cli/SKILL.md) | Run Antigravity CLI sessions and non-interactive prompts, discover models, and manage plugins. |
+| [`dspy-hermes-runtime-auth`](dspy-hermes-runtime-auth/SKILL.md) | Reuse Hermes Agent's active provider, endpoint, and credentials in DSPy without duplicating API keys. |
+| [`dspy-rlm-hermes-runtime-auth`](dspy-rlm-hermes-runtime-auth/SKILL.md) | Decide when to use DSPy RLM for long-context work and run it with Hermes runtime authentication. |
+| [`tasker`](tasker/SKILL.md) | Build and debug Android automations with Tasker profiles, tasks, scenes, JavaScriptlets, and intents. |
 
 ## License
 
-MIT
+[MIT](LICENSE).
