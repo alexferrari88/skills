@@ -156,6 +156,9 @@ def parse_firecrawl_response(requested_url: str, data: Any) -> ExtractionResult:
     metadata: dict[str, Any] = metadata_value if isinstance(metadata_value, dict) else {}
     final_url = metadata.get("sourceURL") or metadata.get("url") or requested_url
     title = metadata.get("title")
+    if isinstance(title, list):
+        # Firecrawl allows arrays; keep the extractor's string-or-null contract.
+        title = next((item.strip() for item in title if isinstance(item, str) and item.strip()), None)
     content_type = metadata.get("contentType")
     return ExtractionResult(
         requested_url=requested_url,

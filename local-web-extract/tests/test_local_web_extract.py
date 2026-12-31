@@ -48,6 +48,16 @@ class UrlValidationTests(unittest.TestCase):
 
 
 class ResponseParsingTests(unittest.TestCase):
+    def test_firecrawl_normalizes_array_title_to_first_nonblank_string(self) -> None:
+        url = "https://example.com"
+        for title, expected in (([" ", "Primary", "Alternate"], "Primary"), ([], None),
+                                ([123, None, "Valid"], "Valid")):
+            with self.subTest(title=title):
+                result = local_web_extract.parse_firecrawl_response(
+                    url, {"data": {"markdown": "Body", "metadata": {"title": title}}}
+                )
+                self.assertEqual(result.title, expected)
+
     def test_parses_nested_firecrawl_response(self) -> None:
         result = local_web_extract.parse_firecrawl_response(
             "https://example.com",
